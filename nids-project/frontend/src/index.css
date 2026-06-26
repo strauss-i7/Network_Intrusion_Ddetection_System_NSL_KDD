@@ -1,0 +1,93 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── base reset ─────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cyber-black text-cyber-text font-sans;
+  background-image:
+    linear-gradient(rgba(0,255,136,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  min-height: 100vh;
+}
+
+/* ── scrollbar ───────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar         { width: 6px; height: 6px; }
+::-webkit-scrollbar-track   { background: #0d1117; }
+::-webkit-scrollbar-thumb   { background: #1e3a5f; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+
+/* ── utilities ───────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-neon-shadow {
+    text-shadow: 0 0 10px rgba(0,255,136,0.6), 0 0 20px rgba(0,255,136,0.3);
+  }
+  .text-blue-shadow {
+    text-shadow: 0 0 10px rgba(14,165,233,0.6);
+  }
+  .border-neon {
+    border-color: rgba(0,255,136,0.4);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* ── custom components ───────────────────────────────────────────────────────── */
+@layer components {
+  .cyber-card {
+    @apply bg-cyber-card border border-cyber-border rounded-xl p-6 shadow-card
+           transition-all duration-300;
+  }
+  .cyber-card:hover {
+    @apply border-cyber-blue/50 shadow-blue;
+  }
+  .cyber-btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg
+           font-semibold text-sm transition-all duration-200 cursor-pointer;
+  }
+  .cyber-btn-primary {
+    @apply cyber-btn bg-cyber-neon text-cyber-black hover:bg-cyber-neonDim
+           shadow-neon hover:shadow-none active:scale-95;
+  }
+  .cyber-btn-secondary {
+    @apply cyber-btn bg-cyber-card border border-cyber-border text-cyber-text
+           hover:border-cyber-blue hover:text-cyber-blue active:scale-95;
+  }
+  .cyber-btn-danger {
+    @apply cyber-btn bg-cyber-red/10 border border-cyber-red/40 text-cyber-red
+           hover:bg-cyber-red/20 active:scale-95;
+  }
+  .cyber-input {
+    @apply bg-cyber-darker border border-cyber-border rounded-lg px-4 py-3
+           text-cyber-text placeholder-cyber-muted focus:outline-none
+           focus:border-cyber-neon/60 focus:ring-1 focus:ring-cyber-neon/30
+           transition-all duration-200;
+  }
+  .neon-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs
+           font-mono font-semibold;
+  }
+  .badge-normal {
+    @apply neon-badge bg-cyber-neon/10 text-cyber-neon border border-cyber-neon/30;
+  }
+  .badge-anomaly {
+    @apply neon-badge bg-cyber-red/10 text-cyber-red border border-cyber-red/30;
+  }
+}
